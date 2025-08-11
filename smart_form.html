@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Form with HTML5 Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      max-width: 400px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Smart Registration Form</h2>
+<form action="#" method="POST" novalidate>
+  
+  <!-- Name (required, letters only) -->
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" name="name" 
+         required 
+         pattern="^[A-Za-z\s]{3,50}$"
+         title="Name should be 3–50 letters only">
+
+  <!-- Email (HTML5 email validation) -->
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" 
+         required
+         title="Enter a valid email address">
+
+  <!-- Phone (pattern for specific format) -->
+  <label for="phone">Phone Number:</label>
+  <input type="tel" id="phone" name="phone" 
+         required
+         pattern="^\+?\d{10,13}$"
+         title="Enter a valid phone number (10–13 digits, optional +)">
+
+  <!-- Password (min length and pattern) -->
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password"
+         required
+         minlength="8"
+         pattern="^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$"
+         title="At least 8 characters, including one uppercase letter and one number">
+
+  <!-- Age (number range) -->
+  <label for="age">Age:</label>
+  <input type="number" id="age" name="age" 
+         required min="18" max="99"
+         title="You must be between 18 and 99 years old">
+
+  <!-- Country (required select) -->
+  <label for="country">Country:</label>
+  <select id="country" name="country" required>
+    <option value="">Select a country</option>
+    <option value="ET">Ethiopia</option>
+    <option value="US">United States</option>
+    <option value="UK">United Kingdom</option>
+    <option value="CA">Canada</option>
+  </select>
+
+  <!-- Submit -->
+  <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
